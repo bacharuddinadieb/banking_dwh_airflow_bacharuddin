@@ -1,0 +1,8 @@
+banking_dwh_dbt_airflow_bacharuddin:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "banking_dwh_dbt_airflow_bacharuddin.duckdb"
+      schema: main
+      threads: 4

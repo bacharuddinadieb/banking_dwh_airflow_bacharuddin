@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_customer
+    description: "Staging customers cleaned and typed"
+    columns:
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: email
+        tests: [not_null, unique]
+
+  - name: stg_account
+    description: "Staging accounts cleaned and typed"
+    columns:
+      - name: account_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: 
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customer')
+                field: customer_id
+
+  - name: stg_transaction
+    description: "Staging transactions cleaned and typed"
+    columns:
+      - name: transaction_id
+        tests: [not_null, unique]
+      - name: account_id
+        tests: 
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_account')
+                field: account_id
+      - name: signed_amount
+        description: "Signed amount where debits are negative"
